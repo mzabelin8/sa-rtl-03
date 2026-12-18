@@ -15,7 +15,7 @@
   main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 20px; }
   section { background: #f6f6f6; border-radius: 14px; padding: 16px; }
   h2 { font-size: 15px; margin: 0 0 10px; }
-  .item { background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .item { display: block; width: 100%; text-align: left; color: #242046; background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
   .item.active { outline: 2px solid #745bff; }
   .muted { color: #6f6f6f; font-size: 13px; }
   .state { font-weight: 700; color: #745bff; }
@@ -83,7 +83,7 @@ async function refresh() {
     ['off', 'pilot', 'on'].map((v) => `<option ${v === value ? 'selected' : ''}>${v}</option>`).join('') + '</select></label>').join('');
   const items = (await api('GET', '/api/items')).data;
   $('items').innerHTML = (items.length ? items : []).map((i) =>
-    `<div class="item ${i.id === current ? 'active' : ''}" onclick="openItem('${i.id}')"><b>${i.id}</b> · <span class="state">${i.state}</span><br><span class="muted">${i.title}</span></div>`).join('') || '<p class="muted">У этого пользователя нет объектов.</p>';
+    `<button class="item ${i.id === current ? 'active' : ''}" onclick="openItem('${i.id}')"><b>${i.id}</b> · <span class="state">${i.state}</span><br><span class="muted">${i.title}</span></button>`).join('') || '<p class="muted">У этого пользователя нет объектов.</p>';
   if (current) await showCard(); else $('card').textContent = 'Выберите объект слева.';
   const log = await api('GET', '/api/audit');
   $('audit').innerHTML = log.status === 200
