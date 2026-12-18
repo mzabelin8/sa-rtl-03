@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- ./.venv/bin/python
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 29 items
+
+tests/test_access.py::test_history_is_protected PASSED                   [  3%]
+tests/test_access.py::test_service_role_reads_any_item PASSED            [  6%]
+tests/test_access.py::test_stranger_cannot_read_item PASSED              [ 10%]
+tests/test_access.py::test_my_scenario_audits_denied_action PASSED       [ 13%]
+tests/test_base.py::test_health PASSED                                   [ 17%]
+tests/test_base.py::test_scenarios_are_valid PASSED                      [ 20%]
+tests/test_base.py::test_owner_reads_own_item PASSED                     [ 24%]
+tests/test_base.py::test_list_shows_only_own_items PASSED                [ 27%]
+tests/test_base.py::test_happy_path PASSED                               [ 31%]
+tests/test_base.py::test_rule_rejects_when_limit_reached PASSED          [ 34%]
+tests/test_base.py::test_action_is_not_repeated PASSED                   [ 37%]
+tests/test_base.py::test_wrong_role_cannot_act PASSED                    [ 41%]
+tests/test_base.py::test_flag_off_disables_scenarios_but_not_base_system PASSED [ 44%]
+tests/test_base.py::test_pilot_flag_opens_scenario_only_for_pilot PASSED [ 48%]
+tests/test_fallback.py::test_partner_down_keeps_item_and_explains PASSED [ 51%]
+tests/test_fallback.py::test_bad_data_goes_to_manual_review PASSED       [ 55%]
+tests/test_fallback.py::test_duplicate_event_is_applied_once_when_state_changes PASSED [ 58%]
+tests/test_fallback.py::test_duplicate_event_is_applied_twice_when_state_does_not_change PASSED [ 62%]
+tests/test_fallback.py::test_slow_partner_hits_timeout PASSED            [ 65%]
+tests/test_my_scenario.py::test_negative PASSED                          [ 68%]
+tests/test_my_scenario.py::test_corner_case PASSED                       [ 72%]
+tests/test_my_scenario.py::test_rule_exact_balance_and_one_short PASSED  [ 75%]
+tests/test_my_scenario.py::test_two_channels_one_reserve PASSED          [ 79%]
+tests/test_my_scenario.py::test_cancel_releases_once PASSED              [ 82%]
+tests/test_my_scenario.py::test_failure_never_loses_reserve[down-fallback] PASSED [ 86%]
+tests/test_my_scenario.py::test_failure_never_loses_reserve[slow-fallback] PASSED [ 89%]
+tests/test_my_scenario.py::test_failure_never_loses_reserve[bad_data-review] PASSED [ 93%]
+tests/test_my_scenario.py::test_pilot_and_off PASSED                     [ 96%]
+tests/test_my_scenario.py::test_support_read_only PASSED                 [100%]
+
+============================== 29 passed in 0.03s ==============================
