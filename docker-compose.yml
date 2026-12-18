@@ -7,4 +7,5 @@ services:
       FEATURE_SAMPLE: "on"
       PARTNER_MODE: "ok"                # ok | slow | down | duplicate | bad_data
       PARTNER_SLOW_LATENCY_MS: "5000"
-      # TODO(OM3-INFRA): добавьте сюда флаг своего сценария и PARTNER_TIMEOUT_MS
+      FEATURE_FAMILY_BONUS: "${FEATURE_FAMILY_BONUS:-pilot}"
+      PARTNER_TIMEOUT_MS: "${PARTNER_TIMEOUT_MS:-1500}"

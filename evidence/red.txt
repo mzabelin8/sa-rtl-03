@@ -1,0 +1,24 @@
+F.FF                                                                     [100%]
+=================================== FAILURES ===================================
+________________________________ test_negative _________________________________
+tests/test_my_scenario.py:19: in test_negative
+    assert response.status_code == 422
+E   assert 200 == 422
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+____________________ test_my_scenario_audits_denied_action _____________________
+tests/test_access.py:44: in test_my_scenario_audits_denied_action
+    assert any(row["event"] == "access_denied" and row["user"] == visitor["login"]
+E   assert False
+E    +  where False = any(<generator object test_my_scenario_audits_denied_action.<locals>.<genexpr> at 0x1075a7e60>)
+________________________ test_slow_partner_hits_timeout ________________________
+tests/test_fallback.py:49: in test_slow_partner_hits_timeout
+    assert response.json["result"] == "fallback"
+E   AssertionError: assert 'done' == 'fallback'
+E
+E     - fallback
+E     + done
+=========================== short test summary info ============================
+FAILED tests/test_my_scenario.py::test_negative - assert 200 == 422
+FAILED tests/test_access.py::test_my_scenario_audits_denied_action - assert F...
+FAILED tests/test_fallback.py::test_slow_partner_hits_timeout - AssertionErro...
+3 failed, 1 passed in 0.03s

@@ -1,22 +1,40 @@
-# Заготовка сценария «Семейный бонусный аккаунт» (RTL-01…RTL-04).
-# Образец полностью описанного сценария — scenarios/_sample.yaml.
+# RTL-03. Одна карточка соответствует одной покупке участника.
 scenario: family-bonus
-title: Семейный бонусный аккаунт
-feature_flag: FEATURE_FAMILY_BONUS        # off | pilot | on
+title: Оплата семейными бонусами
+feature_flag: FEATURE_FAMILY_BONUS
 entity: family_account
-# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
-# Подсказка: INVITED → ACTIVE → LEFT; списание бонусов — действие внутри ACTIVE
-states: [INVITED, ACTIVE]
+states: [INVITED, ACTIVE, RESERVED]
 initial: INVITED
 actions:
-  accept_invite:                         # готовое действие: не переименовывайте его
+  accept_invite:
     from: [INVITED]
     to: ACTIVE
     roles: [owner]
-    calls: loyalty.link                # обращение к внешней системе
-    on_fail: INVITED               # если она недоступна — остаёмся в этом состоянии
-  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
-  # guard: имя своего правила из app/rules.py
-audit: [accept_invite]
-# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
-# в том числе access_denied.
+    calls: loyalty.link
+    on_fail: INVITED
+    on_bad_data: INVITED
+  reserve:
+    from: [ACTIVE]
+    to: RESERVED
+    roles: [owner]
+    guard: can_reserve_family_bonus
+    calls: loyalty.reserve
+    on_fail: ACTIVE
+    on_bad_data: ACTIVE
+  confirm:
+    from: [RESERVED]
+    to: ACTIVE
+    roles: [owner]
+    calls: loyalty.confirm
+    on_fail: RESERVED
+    on_bad_data: RESERVED
+    add: {spent: 80}
+  cancel:
+    from: [RESERVED]
+    to: ACTIVE
+    roles: [owner]
+    calls: loyalty.cancel
+    on_fail: RESERVED
+    on_bad_data: RESERVED
+    add: {cancelled: 1}
+audit: [accept_invite, reserve, confirm, cancel, access_denied]

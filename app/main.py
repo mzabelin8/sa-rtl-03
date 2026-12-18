@@ -105,6 +105,10 @@ def scenario_state(item_id):
 def scenario_action(item_id, action):
     user = _user()
     item = _readable_item(user, item_id)
+    if item["scenario"] == "family-bonus":
+        # Партнёр на стенде только моделирует задержку, сетевого вызова нет.
+        with store.family_lock:
+            return jsonify(engine.perform(item, action, user))
     return jsonify(engine.perform(item, action, user))
 
 
