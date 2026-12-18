@@ -14,7 +14,7 @@ ________________________ test_slow_partner_hits_timeout ________________________
 tests/test_fallback.py:49: in test_slow_partner_hits_timeout
     assert response.json["result"] == "fallback"
 E   AssertionError: assert 'done' == 'fallback'
-E     
+E
 E     - fallback
 E     + done
 =========================== short test summary info ============================
