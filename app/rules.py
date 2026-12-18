@@ -23,7 +23,11 @@ def fresh_enough(item: dict, user: dict):
     return True, ""
 
 
-# TODO(OM3-DEV): напишите здесь одно правило своего сценария по образцу выше (3–8 строк)
-# и подключите его в своём файле сценария: guard: имя_функции.
-# Правило берётся из ваших требований: срок, лимит, допустимое состояние.
-# Подсказка для вашего домена: участник семейной группы не может списать больше лимита, заданного владельцем (поля spent и limit).
+def can_reserve_family_bonus(item: dict, user: dict):
+    if item["spent"] or item["cancelled"]:
+        return False, "Покупка уже закрыта"
+    if store.BONUS_AMOUNT > item["limit"]:
+        return False, "Сумма превышает лимит участника"
+    if store.BONUS_AMOUNT > store.family_available(item["family"]):
+        return False, "Недостаточно бонусов. Предложите оплату деньгами"
+    return True, ""

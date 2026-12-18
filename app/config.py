@@ -36,3 +36,11 @@ def partner_latency_ms() -> int:
 
 def port() -> int:
     return int(os.getenv("PORT", "8000"))
+
+
+def partner_timeout_ms() -> int:
+    try:
+        value = int(os.getenv("PARTNER_TIMEOUT_MS", "1500"))
+    except ValueError:
+        return 1500
+    return value if value > 0 else 1500

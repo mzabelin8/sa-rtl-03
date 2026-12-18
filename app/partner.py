@@ -10,10 +10,8 @@ class PartnerError(Exception):
 
 def timeout_ms() -> int:
     """Сколько мы готовы ждать ответа внешней системы."""
-    # TODO(OM3-INFRA): таймаут зашит в код и заведомо велик — пользователь ждал бы полминуты.
-    # Вынесите его в настройку окружения PARTNER_TIMEOUT_MS по образцу функции
-    # partner_latency_ms() в config.py и выберите значение по своему требованию.
-    return 30000
+    return config.partner_timeout_ms()
+
 
 
 def call(operation: str, item: dict) -> dict:

@@ -17,6 +17,7 @@ actions:
     from: [ACTIVE]
     to: RESERVED
     roles: [owner]
+    guard: can_reserve_family_bonus
     calls: loyalty.reserve
     on_fail: ACTIVE
     on_bad_data: ACTIVE
@@ -36,4 +37,4 @@ actions:
     on_fail: RESERVED
     on_bad_data: RESERVED
     add: {cancelled: 1}
-audit: [accept_invite, reserve, confirm, cancel]
+audit: [accept_invite, reserve, confirm, cancel, access_denied]
