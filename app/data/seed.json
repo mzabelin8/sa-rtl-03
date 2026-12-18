@@ -82,23 +82,25 @@
       "id": "FB-101",
       "scenario": "family-bonus",
       "owner": "member_b",
-      "title": "Приглашение в семейную группу Аллы: общий баланс 2 400 бонусов, лимит участника 500",
+      "title": "Интернет-магазин · Борис · покупка на 80 бонусов",
       "state": "INVITED",
       "pilot": false,
-      "balance": 2400,
       "spent": 0,
-      "limit": 500
+      "limit": 80,
+      "family": "F1",
+      "cancelled": 0
     },
     {
       "id": "FB-102",
       "scenario": "family-bonus",
       "owner": "owner_a",
-      "title": "Семейная группа Аллы: история списаний и покупок группы",
+      "title": "Касса · Алла · покупка на 80 бонусов",
       "state": "ACTIVE",
       "pilot": true,
-      "balance": 2400,
       "spent": 0,
-      "limit": 2400
+      "limit": 80,
+      "family": "F1",
+      "cancelled": 0
     },
     {
       "id": "PO-201",
@@ -138,5 +140,8 @@
       "bonus_spent": 0,
       "bonus_restored": 0
     }
-  ]
+  ],
+  "family_balances": {
+    "F1": 100
+  }
 }

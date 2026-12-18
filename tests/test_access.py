@@ -28,13 +28,10 @@ def test_stranger_cannot_read_item(client):
     assert any(row["event"] == "access_denied" and row["user"] == STRANGER for row in audit.entries("SAMPLE-1"))
 
 
-# TODO(OM3-SEC): подставьте имя своей инициативы, включите тест и добавьте
-# access_denied в audit вашего YAML. Проверяем решение и журнал на учебной фикстуре.
-@pytest.mark.skip(reason="выберите свой сценарий")
 def test_my_scenario_audits_denied_action(client):
     from app import scenario_engine as engine, store
 
-    scenario_id = "YOUR_SCENARIO"
+    scenario_id = "family-bonus"
     item = next(i for i in store.ITEMS.values() if i["scenario"] == scenario_id)
     scenario = engine.SCENARIOS[scenario_id]
     action = next(name for name, cfg in scenario["actions"].items() if item["state"] in cfg["from"])

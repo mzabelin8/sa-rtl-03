@@ -1,5 +1,4 @@
 """Поведение при проблемах с внешней системой. Режим задаётся настройкой PARTNER_MODE."""
-import pytest
 
 from app import store
 from tests.helpers import as_user
@@ -40,7 +39,6 @@ def test_duplicate_event_is_applied_twice_when_state_does_not_change(client, mon
     assert store.ITEMS["SAMPLE-1"]["reminders"] == 2
 
 
-@pytest.mark.skip(reason="TODO(OM3-INFRA): снимите пропуск, когда вынесете таймаут в PARTNER_TIMEOUT_MS")
 def test_slow_partner_hits_timeout(client, monkeypatch):
     # Given: внешняя система отвечает 5 секунд, а ждать мы готовы 2
     monkeypatch.setenv("PARTNER_MODE", "slow")
