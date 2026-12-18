@@ -21,8 +21,8 @@ sidebar_position: 3
 
 - T1-T3: `test_corner_case`, `test_rule_exact_balance_and_one_short`, `test_negative`.
 - T4: `test_two_channels_one_reserve`, `test_cancel_releases_once`.
-- T5: `test_failure_never_loses_reserve`, `test_slow_partner_hits_timeout`.
-- T6: `test_support_read_only`, `test_my_scenario_audits_denied_action`.
+- T5: `test_partner_deadline` (1500 и 1501 мс), `test_failure_never_loses_reserve`, `test_slow_partner_hits_timeout`.
+- T6: `test_other_users_cannot_see_purchase`, `test_support_read_only`, `test_my_scenario_audits_denied_action`.
 - T7: `test_pilot_and_off` и T4.
 
 [Красный прогон](https://github.com/mzabelin8/sa-rtl-03/blob/om3/rtl-03/evidence/red.txt) · [Зелёный прогон](https://github.com/mzabelin8/sa-rtl-03/blob/om3/rtl-03/evidence/green.txt)

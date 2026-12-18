@@ -108,3 +108,21 @@ def test_support_read_only(client):
     log = client.get("/api/audit", headers=as_user("support")).json
     assert (log[-1]["event"], log[-1]["user"], log[-1]["result"]) == ("access_denied", "support", "denied")
     assert balance(client) == 100
+
+
+@pytest.mark.parametrize("delay,result,left", [(1500, "done", 20), (1501, "fallback", 100)])
+def test_partner_deadline(client, monkeypatch, delay, result, left):
+    monkeypatch.setenv("PARTNER_MODE", "slow")
+    monkeypatch.setenv("PARTNER_SLOW_LATENCY_MS", str(delay))
+    assert post(client, "reserve").json["result"] == result
+    assert balance(client) == left
+
+
+@pytest.mark.parametrize("login", ["member_b", "cashier", "marketer", "system"])
+def test_other_users_cannot_see_purchase(client, login):
+    headers = as_user(login)
+    assert all(row["id"] != "FB-102" for row in client.get("/api/items", headers=headers).json)
+    for endpoint in ("items/FB-102", "items/FB-102/history", "scenario/FB-102", "audit"):
+        assert client.get("/api/" + endpoint, headers=headers).status_code == 403
+    assert post(client, "reserve", user=login).status_code == 403
+    assert balance(client) == 100
