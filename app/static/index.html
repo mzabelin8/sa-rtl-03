@@ -25,6 +25,12 @@
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
   .warn { color: #c2410c; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .bonus { padding: 14px; border: 1px solid #dcd7ff; border-radius: 12px; background: #fff; color: #242046; }
+  .bonus strong { font-size: 24px; display: block; margin: 3px 0 8px; }
+  .bonus p { margin: 6px 0; }
+  .bonus summary { cursor: pointer; margin-top: 12px; }
+  .bonus .notice { padding: 10px; background: #eeebff; border-radius: 8px; line-height: 1.45; }
+  .bonus .notice[data-kind="error"] { background: #fff1db; color: #823900; }
 </style>
 </head>
 <body>
@@ -86,9 +92,64 @@ async function refresh() {
     : 'Доступен служебным ролям.';
 }
 async function openItem(id) { current = id; opened = Date.now(); await refresh(); }
-async function showCard(message) {
+function familyCard(item, sc, response) {
+  const box = document.createElement('div');
+  box.className = 'bonus';
+  function add(tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    box.append(node);
+    return node;
+  }
+  add('b', item.id + ' · ' + item.title);
+  add('p', sc.state + ' · ' + sc.flag);
+  const closed = item.spent || item.cancelled;
+  if (item.state === 'INVITED') {
+    add('p', 'После вступления новые бонусы станут общими. Старые останутся на личном счёте.');
+  } else {
+    add('p', 'Доступно семье');
+    add('strong', item.balance + ' бонусов');
+    if (item.spent) add('p', 'Списано ' + item.spent + ' бонусов. Чек закрыт.');
+    else if (item.cancelled) add('p', 'Покупка отменена. Резерв снят.');
+    else if (item.state === 'RESERVED') add('p', 'В резерве ' + item.amount + '. Подтвердите только после доплаты.');
+    else add('p', 'Лимит на списание: ' + item.limit + ' бонусов.');
+  }
+  if (response) {
+    const data = response.data;
+    let message = data.error || data.message;
+    if (data.result === 'fallback' && item.state === 'RESERVED')
+      message = 'Нет ответа. Резерв сохранён. Проверьте статус этого чека до повтора.';
+    if (data.result === 'review') message = 'Нужна ручная проверка. Назовите поддержке номер ' + item.id;
+    if (message) add('p', message).className = 'notice';
+    if (message) box.lastChild.dataset.kind = 'error';
+  }
+  if (!sc.available) add('p', 'Функция отключена.').className = 'warn';
+  else if (!closed) {
+    const labels = {accept_invite: 'Принять приглашение', reserve: 'Зарезервировать ' + item.amount,
+                    confirm: 'Подтвердить оплату', cancel: 'Отменить покупку'};
+    const actions = add('div', '');
+    actions.className = 'row';
+    sc.actions.forEach(name => {
+      const button = document.createElement('button');
+      button.textContent = labels[name];
+      button.onclick = () => act(name);
+      actions.append(button);
+    });
+    if (!sc.actions.length) add('p', 'Только просмотр.');
+  }
+  const details = add('details', '');
+  const summary = document.createElement('summary');
+  summary.textContent = 'Данные стенда';
+  const raw = document.createElement('pre');
+  raw.textContent = JSON.stringify({item, response}, null, 2);
+  details.append(summary, raw);
+  $('card').replaceChildren(box);
+}
+async function showCard(response) {
   const item = (await api('GET', '/api/items/' + current)).data;
   const sc = (await api('GET', '/api/scenario/' + current)).data;
+  if (sc.scenario === 'family-bonus') return familyCard(item, sc, response);
+  const message = response && response.status + ' ' + JSON.stringify(response.data, null, 2);
   // Учебное упрощение: если у объекта есть срок (ttl_min), экран считает его от момента открытия карточки.
   const left = item.ttl_min ? `<p>Осталось времени: <b>${Math.max(0, Math.ceil(item.ttl_min - (Date.now() - opened) / 60000))} мин</b></p>` : '';
   $('card').innerHTML = `<p><b>${item.id}</b> · ${item.title}</p><p>${sc.title}: <span class="state">${sc.state}</span> · флаг ${sc.flag}</p>${left}` +
@@ -99,7 +160,7 @@ async function showCard(message) {
 async function act(name) {
   const res = await api('POST', `/api/scenario/${current}/${name}`);
   await refresh();
-  await showCard(res.status + ' ' + JSON.stringify(res.data, null, 2));
+  await showCard(res);
 }
 
 $('user').onchange = () => { current = null; $('card').textContent = 'Выберите объект слева.'; refresh(); };
